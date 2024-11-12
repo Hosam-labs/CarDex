@@ -32,15 +32,13 @@ fun App(
             .verticalScroll(rememberScrollState())
     ) {
         composable(AppScreen.Connection.name) {
-            ConnectionScreen { email ->
-                connectionViewModel.onEmailChanged(email)
+            ConnectionScreen(onValidationClick = { email ->
+                connectionViewModel.validateEmail(email)
 
                 if (connectionViewModel.isValid.value) {
                     navController.navigate(AppScreen.HomePage.name)
                 }
-
-            }
-
+            })
         }
         composable(AppScreen.HomePage.name) {
             HomePageScreen()
