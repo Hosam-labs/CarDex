@@ -2,7 +2,6 @@ package com.example.remise1.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -31,6 +30,9 @@ fun App(
             .verticalScroll(rememberScrollState())
     ) {
         composable(AppScreen.Connection.name) {
+            ConnectionScreen {
+
+            }
 
         }
         composable(AppScreen.HomePage.name) {  }
