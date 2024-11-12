@@ -42,6 +42,8 @@ fun App(
             }
 
         }
-        composable(AppScreen.HomePage.name) {  }
+        composable(AppScreen.HomePage.name) {
+            HomePageScreen()
+        }
     }
 }
