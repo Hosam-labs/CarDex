@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">Remise1</string>
+    <string name="validation">Ok</string>
+    <string name="connection">Connexion</string>
+    <string name="main_screen">Ecran principal</string>
+    <string name="error">Le mail n\'est pas valide</string>
 </resources>
