@@ -6,6 +6,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -19,7 +20,8 @@ enum class AppScreen(@StringRes val title: Int) {
 
 @Composable
 fun App(
-    navController: NavHostController = rememberNavController()
+    navController: NavHostController = rememberNavController(),
+    connectionViewModel: ConnectionViewModel = viewModel()
 ) {
 
     NavHost(
@@ -30,7 +32,12 @@ fun App(
             .verticalScroll(rememberScrollState())
     ) {
         composable(AppScreen.Connection.name) {
-            ConnectionScreen {
+            ConnectionScreen { email ->
+                connectionViewModel.onEmailChanged(email)
+
+                if (connectionViewModel.isValid.value) {
+                    navController.navigate(AppScreen.HomePage.name)
+                }
 
             }
 
