@@ -32,8 +32,6 @@ Pour obtenir les données relatives aux modèles de véhicules, l'application ut
 
 - **Lien de l'API** : [https://vpic.nhtsa.dot.gov/api/](https://vpic.nhtsa.dot.gov/api/)
 
-Cette API offre un large éventail d'informations sur les véhicules, y compris les marques, les modèles, les années et d'autres spécifications techniques.
-
 ---
 
 ## **Auteur**
