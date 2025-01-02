@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">CarDex</string>
+    <string name="search">Recherche</string>
 </resources>
