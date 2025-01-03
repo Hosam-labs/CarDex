@@ -3,7 +3,7 @@ package com.example.cardex.network
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 
-public object CarService {
+object CarService {
 
     private const val baseURL = "https://public.opendatasoft.com"
     val carClient: CarHttpClient
