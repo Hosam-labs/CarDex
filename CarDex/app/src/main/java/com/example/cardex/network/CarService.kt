@@ -5,7 +5,7 @@ import retrofit2.converter.moshi.MoshiConverterFactory
 
 object CarService {
 
-    private const val baseURL = "https://public.opendatasoft.com"
+    private const val baseURL = "https://carqueryapi.com/api/api/0.3/"
     val carClient: CarHttpClient
 
     init {

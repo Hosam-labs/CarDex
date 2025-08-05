@@ -21,10 +21,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CarDexTheme {
-                Surface(modifier = Modifier.fillMaxSize()
-                ) {
-                    CarDexApp()
-                }
+                CarDexApp()
             }
         }
     }

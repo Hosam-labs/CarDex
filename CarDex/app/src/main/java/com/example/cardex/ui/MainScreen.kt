@@ -19,7 +19,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.cardex.R
 import com.example.cardex.ui.search.SearchScreen
 
-enum class CarDexScreen(@StringRes val title: Int) {
+enum class CarDexScreens(@StringRes val title: Int) {
     Search(title = R.string.search_screen)
 }
 
@@ -37,12 +37,12 @@ fun CarDexApp() {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = CarDexScreen.Search.name,
+            startDestination = CarDexScreens.Search.name,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            composable(CarDexScreen.Search.name) {
+            composable(CarDexScreens.Search.name) {
                 SearchScreen()
             }
         }
