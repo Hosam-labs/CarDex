@@ -24,9 +24,7 @@ fun SearchScreen(searchViewModel: SearchViewModel = viewModel()) {
     Column(modifier = Modifier
         .fillMaxSize()
         .padding(16.dp)) {
-        SearchBar(
-            query = searchQuery, onQueryChange = { searchViewModel.onSearchQueryChanged(it) }
-        )
+        SearchBar()
         Spacer(modifier = Modifier.height(16.dp))
 
             
@@ -34,11 +32,6 @@ fun SearchScreen(searchViewModel: SearchViewModel = viewModel()) {
 }
 
 @Composable
-fun SearchBar(query: String, onQueryChange: (String) -> Unit) {
-    TextField(
-        value = query,
-        onValueChange = onQueryChange,
-        label = { R.string.search_bar },
-        modifier = Modifier.fillMaxWidth()
-    )
+fun SearchBar() {
+
 }

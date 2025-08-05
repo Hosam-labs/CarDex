@@ -3,11 +3,11 @@ package com.example.cardex.network
 import retrofit2.http.GET
 import retrofit2.http.Query
 
-interface CarHttpClient {
+public interface CarHttpClient {
 
     @GET("?cmd=getMakes")
-    suspend fun getMakes() : List<MakeResponse>
+    suspend fun getMakes()
 
     @GET("?cmd=getModels")
-    suspend fun getModels( @Query("make") make : String) : List<ModelResponse>
+    suspend fun getModels( @Query("make") make : String) : ModelsResponse
 }

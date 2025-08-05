@@ -71,6 +71,10 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     kapt("androidx.room:room-compiler:2.6.1")
     implementation("androidx.room:room-ktx:2.6.1")
+    // Http
+    implementation("com.squareup.okhttp3:logging-interceptor:4.9.3")
+    // KotlinJsonAdapterFactory
+    implementation("com.squareup.moshi:moshi-kotlin:1.14.0")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
