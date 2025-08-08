@@ -1,11 +1,8 @@
 package com.example.cardex.ui
 
-import android.annotation.SuppressLint
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -20,15 +17,18 @@ import com.example.cardex.R
 import com.example.cardex.ui.search.SearchScreen
 
 enum class CarDexScreens(@StringRes val title: Int) {
-    Search(title = R.string.search_screen)
+    Select(title = R.string.select_screen)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CarDexApp() {
+fun CarDexApp(
+    modifier: Modifier = Modifier
+) {
     val navController = rememberNavController()
 
     Scaffold(
+        modifier = modifier,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(id = R.string.app_name)) }
@@ -37,15 +37,18 @@ fun CarDexApp() {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = CarDexScreens.Search.name,
+            startDestination = CarDexScreens.Select.name,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            composable(CarDexScreens.Search.name) {
-                SearchScreen()
+            composable(CarDexScreens.Select.name) {
+                SearchScreen(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                )
             }
         }
     }
-
 }

@@ -3,7 +3,7 @@ package com.example.cardex.network
 import retrofit2.http.GET
 import retrofit2.http.Query
 
-public interface CarHttpClient {
+interface CarHttpClient {
 
     @GET("?cmd=getMakes")
     suspend fun getMakes( @Query("year") year : Int = 2005) : MakesResponse

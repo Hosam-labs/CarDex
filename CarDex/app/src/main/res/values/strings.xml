@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">CarDex</string>
-    <string name="search_screen">Recherche</string>
-    <string name="search_bar">Rechercher une voiture</string>
+    <string name="select_screen">Recherche</string>
+    <string name="make">Marque</string>
 </resources>
