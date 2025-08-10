@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.cardex.R
 import com.example.cardex.network.MakeResponse
+import com.example.cardex.network.ModelResponse
 
 @Composable
 fun SearchScreen(
@@ -36,11 +37,26 @@ fun SearchScreen(
 ) {
     val makeSuggestions = searchViewModel.makeSuggestions
     val selectedMake by searchViewModel.selectedMake
-    SelectMake(
-        selectedMake = selectedMake,
-        onMakeChange = { query -> searchViewModel.onMakeChange(query) },
-        suggestions = makeSuggestions,
-    )
+
+    val madelSuggestions = searchViewModel.modelSuggestions
+    val selectedModel by searchViewModel.selectedModel
+
+    val isMakeExist = searchViewModel.isSelectedMakeExist
+    val isModelAndMakeExist = searchViewModel.isModelAndMakeExist
+
+    Column (Modifier.fillMaxWidth().padding(16.dp)) {
+        SelectMake(
+            selectedMake = selectedMake,
+            onMakeChange = { makeQuery -> searchViewModel.onMakeChange(makeQuery) },
+            suggestions = makeSuggestions,
+        )
+        SelectModel(
+            selectedModel = selectedModel,
+            onModelChange = { modelQuery -> searchViewModel.onModelChange(modelQuery) },
+            isMakeExist = isMakeExist,
+            models = madelSuggestions,
+        )
+    }
 }
 
 @Composable
@@ -86,6 +102,63 @@ fun SelectMake(
                                     .fillMaxWidth()
                                     .clickable {
                                         onMakeChange(make.make)
+                                        expanded = false
+                                    }
+                                    .padding(12.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SelectModel(
+    selectedModel: String,
+    onModelChange: (String) -> Unit,
+    models: List<ModelResponse>,
+    isMakeExist: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    Column(modifier = Modifier.padding(16.dp)) {
+        TextField(
+            value = selectedModel,
+            onValueChange = {
+                onModelChange(it)
+                if (!expanded) expanded = true
+            },
+            label = { Text(stringResource(id = R.string.model)) },
+            singleLine = true,
+            modifier = Modifier
+                .fillMaxWidth(),
+            trailingIcon = {
+                Icon(
+                    imageVector = Icons.Default.ArrowDropDown,
+                    contentDescription = null,
+                    modifier = Modifier.clickable { expanded = !expanded }
+                )
+            },
+            enabled = isMakeExist
+        )
+        Box(modifier = modifier.fillMaxWidth()) {
+            if (expanded) {
+                Card(
+                    modifier = Modifier
+                        .heightIn(max = 200.dp)
+                        .border(1.dp, Color.Gray, RoundedCornerShape(4.dp)),
+                ) {
+                    LazyColumn {
+                        items(models) { model ->
+                            Text(
+                                text = model.model,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        onModelChange(model.model)
                                         expanded = false
                                     }
                                     .padding(12.dp)
