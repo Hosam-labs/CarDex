@@ -34,9 +34,9 @@ import com.example.cardex.network.ModelResponse
 
 @Composable
 fun SelectCarScreen(
-    onChooseButtonClicked: () -> Unit = {},
     modifier: Modifier = Modifier,
-    selectViewModel: SelectViewModel = viewModel()
+    onValidateButtonClicked: () -> Unit = {},
+    selectViewModel: SelectViewModel
 ) {
     val makeSuggestions = selectViewModel.makeSuggestions
     val selectedMake by selectViewModel.selectedMake
@@ -64,7 +64,7 @@ fun SelectCarScreen(
         )
         Spacer(Modifier.weight(1f, fill = true))
         CarValidateButton(
-            onclick = onChooseButtonClicked,
+            onclick = onValidateButtonClicked,
             isMakeAndModelExist = isModelAndMakeExist
         )
     }
