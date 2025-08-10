@@ -17,7 +17,8 @@ import com.example.cardex.R
 import com.example.cardex.ui.search.SearchScreen
 
 enum class CarDexScreens(@StringRes val title: Int) {
-    Select(title = R.string.select_screen)
+    SearchCar(title = R.string.search_screen),
+    SelectOption(title = R.string.select_options_screen)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -37,17 +38,21 @@ fun CarDexApp(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = CarDexScreens.Select.name,
+            startDestination = CarDexScreens.SearchCar.name,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            composable(CarDexScreens.Select.name) {
+            composable(CarDexScreens.SearchCar.name) {
                 SearchScreen(
+                    onChooseButtonClicked = { navController.navigate(CarDexScreens.SelectOption) },
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding)
                 )
+            }
+            composable(CarDexScreens.SelectOption.name) {
+
             }
         }
     }

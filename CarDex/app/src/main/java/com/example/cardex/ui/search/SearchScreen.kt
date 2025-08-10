@@ -4,6 +4,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -12,6 +13,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -32,6 +34,7 @@ import com.example.cardex.network.ModelResponse
 
 @Composable
 fun SearchScreen(
+    onChooseButtonClicked: () -> Unit = {},
     modifier: Modifier = Modifier,
     searchViewModel: SearchViewModel = viewModel()
 ) {
@@ -44,7 +47,10 @@ fun SearchScreen(
     val isMakeExist = searchViewModel.isSelectedMakeExist
     val isModelAndMakeExist = searchViewModel.isModelAndMakeExist
 
-    Column (Modifier.fillMaxWidth().padding(16.dp)) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(16.dp)) {
         SelectMake(
             selectedMake = selectedMake,
             onMakeChange = { makeQuery -> searchViewModel.onMakeChange(makeQuery) },
@@ -55,6 +61,11 @@ fun SearchScreen(
             onModelChange = { modelQuery -> searchViewModel.onModelChange(modelQuery) },
             isMakeExist = isMakeExist,
             models = madelSuggestions,
+        )
+        Spacer(Modifier.weight(1f, fill = true))
+        ChooseValidateButton(
+            onclick = onChooseButtonClicked,
+            isMakeAndModelExist = isModelAndMakeExist
         )
     }
 }
@@ -75,7 +86,7 @@ fun SelectMake(
                 onMakeChange(it)
                 if (!expanded) expanded = true
             },
-            label = { Text(stringResource(id = R.string.make)) },
+            label = { Text(stringResource(id = R.string.select_make)) },
             singleLine = true,
             modifier = Modifier
                 .fillMaxWidth(),
@@ -120,7 +131,7 @@ fun SelectModel(
     onModelChange: (String) -> Unit,
     models: List<ModelResponse>,
     isMakeExist: Boolean,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -131,7 +142,7 @@ fun SelectModel(
                 onModelChange(it)
                 if (!expanded) expanded = true
             },
-            label = { Text(stringResource(id = R.string.model)) },
+            label = { Text(stringResource(id = R.string.select_model)) },
             singleLine = true,
             modifier = Modifier
                 .fillMaxWidth(),
@@ -168,5 +179,20 @@ fun SelectModel(
                 }
             }
         }
+    }
+}
+
+@Composable
+fun ChooseValidateButton(
+    onclick: () -> Unit,
+    isMakeAndModelExist: Boolean,
+    modifier: Modifier = Modifier
+) {
+    Button(
+        onClick = { onclick },
+        enabled = isMakeAndModelExist,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text( text = stringResource(id = R.string.choose_car))
     }
 }
