@@ -1,4 +1,4 @@
-package com.example.cardex.ui.search
+package com.example.cardex.ui.selection
 
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
@@ -9,7 +9,7 @@ import com.example.cardex.network.ModelResponse
 import com.example.cardex.repository.CarRepository
 import kotlinx.coroutines.launch
 
-class SearchViewModel(
+class SelectViewModel(
     private val repository: CarRepository = CarRepository()
 ) : ViewModel() {
 

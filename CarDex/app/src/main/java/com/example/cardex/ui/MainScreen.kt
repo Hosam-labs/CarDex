@@ -14,11 +14,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.cardex.R
-import com.example.cardex.ui.search.SearchScreen
+import com.example.cardex.ui.selection.SelectCarScreen
 
 enum class CarDexScreens(@StringRes val title: Int) {
-    SearchCar(title = R.string.search_screen),
-    SelectOption(title = R.string.select_options_screen)
+    SelectCar(title = R.string.select_car_screen),
+    SelectOptions(title = R.string.select_options_screen)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -38,20 +38,20 @@ fun CarDexApp(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = CarDexScreens.SearchCar.name,
+            startDestination = CarDexScreens.SelectCar.name,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            composable(CarDexScreens.SearchCar.name) {
-                SearchScreen(
-                    onChooseButtonClicked = { navController.navigate(CarDexScreens.SelectOption) },
+            composable(CarDexScreens.SelectCar.name) {
+                SelectCarScreen(
+                    onChooseButtonClicked = { navController.navigate(CarDexScreens.SelectOptions.name) },
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding)
                 )
             }
-            composable(CarDexScreens.SelectOption.name) {
+            composable(CarDexScreens.SelectOptions.name) {
 
             }
         }

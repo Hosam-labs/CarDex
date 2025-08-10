@@ -1,4 +1,4 @@
-package com.example.cardex.ui.search
+package com.example.cardex.ui.selection
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -33,19 +33,19 @@ import com.example.cardex.network.MakeResponse
 import com.example.cardex.network.ModelResponse
 
 @Composable
-fun SearchScreen(
+fun SelectCarScreen(
     onChooseButtonClicked: () -> Unit = {},
     modifier: Modifier = Modifier,
-    searchViewModel: SearchViewModel = viewModel()
+    selectViewModel: SelectViewModel = viewModel()
 ) {
-    val makeSuggestions = searchViewModel.makeSuggestions
-    val selectedMake by searchViewModel.selectedMake
+    val makeSuggestions = selectViewModel.makeSuggestions
+    val selectedMake by selectViewModel.selectedMake
 
-    val madelSuggestions = searchViewModel.modelSuggestions
-    val selectedModel by searchViewModel.selectedModel
+    val modelSuggestions = selectViewModel.modelSuggestions
+    val selectedModel by selectViewModel.selectedModel
 
-    val isMakeExist = searchViewModel.isSelectedMakeExist
-    val isModelAndMakeExist = searchViewModel.isModelAndMakeExist
+    val isMakeExist = selectViewModel.isSelectedMakeExist
+    val isModelAndMakeExist = selectViewModel.isModelAndMakeExist
 
     Column(
         Modifier
@@ -53,17 +53,17 @@ fun SearchScreen(
             .padding(16.dp)) {
         SelectMake(
             selectedMake = selectedMake,
-            onMakeChange = { makeQuery -> searchViewModel.onMakeChange(makeQuery) },
+            onMakeChange = { makeQuery -> selectViewModel.onMakeChange(makeQuery) },
             suggestions = makeSuggestions,
         )
         SelectModel(
             selectedModel = selectedModel,
-            onModelChange = { modelQuery -> searchViewModel.onModelChange(modelQuery) },
+            onModelChange = { modelQuery -> selectViewModel.onModelChange(modelQuery) },
             isMakeExist = isMakeExist,
-            models = madelSuggestions,
+            models = modelSuggestions,
         )
         Spacer(Modifier.weight(1f, fill = true))
-        ChooseValidateButton(
+        CarValidateButton(
             onclick = onChooseButtonClicked,
             isMakeAndModelExist = isModelAndMakeExist
         )
@@ -183,16 +183,16 @@ fun SelectModel(
 }
 
 @Composable
-fun ChooseValidateButton(
+fun CarValidateButton(
     onclick: () -> Unit,
     isMakeAndModelExist: Boolean,
     modifier: Modifier = Modifier
 ) {
     Button(
-        onClick = { onclick },
+        onClick = onclick,
         enabled = isMakeAndModelExist,
         modifier = Modifier.fillMaxWidth()
     ) {
-        Text( text = stringResource(id = R.string.choose_car))
+        Text( text = stringResource(id = R.string.validate_car))
     }
 }
