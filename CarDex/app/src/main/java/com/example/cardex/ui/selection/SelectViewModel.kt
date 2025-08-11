@@ -13,10 +13,9 @@ class SelectViewModel(
     private val repository: CarRepository = CarRepository()
 ) : ViewModel() {
 
-    private val allMakes = mutableStateOf<List<MakeResponse>> (emptyList())
+    private var allMakes = mutableStateOf<List<MakeResponse>> (emptyList())
+    private var allModels = mutableStateOf<List<ModelResponse>> (emptyList())
 
-    private val _allModels = mutableStateOf<List<ModelResponse>> (emptyList())
-    val allModels : State<List<ModelResponse>> = _allModels
 
     private val _selectedMake = mutableStateOf("")
     val selectedMake: State<String> = _selectedMake
@@ -33,12 +32,26 @@ class SelectViewModel(
         }
 
     val modelSuggestions: List<ModelResponse>
-        get () = if (_allModels.value.isNotEmpty()) {
-            _allModels.value
+        get () = if (allModels.value.isNotEmpty()) {
+            allModels.value
                 .filter { it.model.startsWith(_selectedModel.value, ignoreCase = true) }
         } else {
             emptyList()
         }
+
+    private var modelTrims: List<ModelResponse> = emptyList()
+
+    private var _modelYears: MutableList<String> = mutableListOf()
+    val modelYears: List<String> get() = _modelYears
+
+    private val _selectedYear = mutableStateOf("")
+    val selectedYear: State<String> = _selectedYear
+
+    private val _selectedTrim = mutableStateOf("")
+    val selectedTrim: State<String> = _selectedTrim
+
+    private val _yearTrims: MutableList<String> = mutableListOf()
+    val yearTrims: List<String> get() = _yearTrims
 
     val isSelectedMakeExist: Boolean
         get() : Boolean {
@@ -49,10 +62,13 @@ class SelectViewModel(
 
     val isModelAndMakeExist : Boolean
         get() : Boolean {
-            return isSelectedMakeExist && _allModels.value.any {
+            return isSelectedMakeExist && allModels.value.any {
                 it.model == _selectedModel.value
             }
         }
+
+    val isYearSelected : Boolean
+        get() = _selectedYear.value.isNotBlank()
 
     init {
         viewModelScope.launch {
@@ -60,19 +76,56 @@ class SelectViewModel(
         }
     }
 
-    fun onMakeChange(makeSelected : String) {
-        _selectedMake.value = makeSelected
+    fun onMakeChange(selectedMake : String) {
+        _selectedMake.value = selectedMake
         if (isSelectedMakeExist) {
             viewModelScope.launch {
-                _allModels.value = repository.getModels(makeSelected).models
+                allModels.value = repository.getModels(selectedMake).models
             }
         } else {
-            _allModels.value = emptyList()
+            allModels.value = emptyList()
             _selectedModel.value = ""
         }
     }
 
-    fun onModelChange(modelSelected: String) {
-        _selectedModel.value = modelSelected
+    fun onModelChange(selectedModel: String) {
+        _selectedModel.value = selectedModel
+    }
+
+    fun onYearChange(selectedYear: String) {
+        _selectedYear.value = selectedYear
+        _selectedTrim.value = ""
+        _yearTrims.clear()
+        viewModelScope.launch {
+            repository.getTrimsByYear(_selectedMake.value,
+                _selectedModel.value,
+                _selectedYear.value
+            ).trims.forEach {
+                if (it.trim != null) {
+                    _yearTrims.add(it.trim)
+                }
+            }
+        }
+    }
+
+    fun onTrimChange(selectedTrim: String) {
+        _selectedTrim.value = selectedTrim
+    }
+
+    fun updateModelTrims() {
+        viewModelScope.launch {
+            modelTrims = repository.getTrims(_selectedMake.value, _selectedModel.value).trims
+            updateModelYears()
+        }
+    }
+
+    private fun updateModelYears() {
+        _selectedYear.value = ""
+        _modelYears.clear()
+        modelTrims.forEach{
+            if (it.year != null && !_modelYears.contains(it.year)) {
+                _modelYears.add(it.year)
+            }
+        }
     }
 }

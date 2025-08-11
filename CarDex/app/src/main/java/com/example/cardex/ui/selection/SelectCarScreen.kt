@@ -27,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.cardex.R
 import com.example.cardex.network.MakeResponse
 import com.example.cardex.network.ModelResponse
@@ -63,8 +62,13 @@ fun SelectCarScreen(
             models = modelSuggestions,
         )
         Spacer(Modifier.weight(1f, fill = true))
+
+        val onValidate: () -> Unit = {
+            selectViewModel.updateModelTrims()
+            onValidateButtonClicked()
+        }
         CarValidateButton(
-            onclick = onValidateButtonClicked,
+            onclick = onValidate,
             isMakeAndModelExist = isModelAndMakeExist
         )
     }
@@ -103,7 +107,7 @@ fun SelectMake(
                 Card(
                     modifier = Modifier
                         .heightIn(max = 200.dp)
-                        .border(1.dp, Color.Gray, RoundedCornerShape(4.dp)),
+                        .border(1.dp, Color.Gray, RoundedCornerShape(4.dp))
                 ) {
                     LazyColumn {
                         items(suggestions) { make ->
