@@ -9,9 +9,9 @@ import com.example.cardex.network.ModelResponse
 import com.example.cardex.repository.CarRepository
 import kotlinx.coroutines.launch
 
-class SelectViewModel(
-    private val repository: CarRepository = CarRepository()
-) : ViewModel() {
+class SelectViewModel : ViewModel() {
+
+    private val repository = CarRepository
 
     private val allMakes = mutableStateOf<List<MakeResponse>> (emptyList())
     private val allModels = mutableStateOf<List<ModelResponse>> (emptyList())

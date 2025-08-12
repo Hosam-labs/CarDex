@@ -1,15 +1,23 @@
 package com.example.cardex.repository
 
+import android.content.Context
+import com.example.cardex.database.CarDatabase
 import com.example.cardex.network.CarHttpClient
 import com.example.cardex.network.CarService
 import com.example.cardex.network.MakesResponse
-import com.example.cardex.network.ModelResponse
 import com.example.cardex.network.ModelsResponse
 import com.example.cardex.network.TrimsResponse
 
-class CarRepository {
+object CarRepository {
 
     private val carClient: CarHttpClient = CarService.carClient
+    private var carDatabase: CarDatabase? = null
+
+    fun initDatabase(context: Context) {
+        if (carDatabase == null) {
+            carDatabase = CarDatabase.getInstance(context)
+        }
+    }
 
     suspend fun getMakes() : MakesResponse {
         return carClient.getMakes()

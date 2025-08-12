@@ -13,7 +13,7 @@ import androidx.room.PrimaryKey
     )]
 )
 data class Car(
-    @PrimaryKey(autoGenerate = true)
+    @PrimaryKey
     val modelId: String,
 
     val makeName: String,
