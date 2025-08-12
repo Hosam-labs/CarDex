@@ -49,7 +49,8 @@ fun SelectCarScreen(
     Column(
         Modifier
             .fillMaxWidth()
-            .padding(16.dp)) {
+            .padding(16.dp)
+    ) {
         SelectMake(
             selectedMake = selectedMake,
             onMakeChange = { makeQuery -> selectViewModel.onMakeChange(makeQuery) },
@@ -62,7 +63,6 @@ fun SelectCarScreen(
             models = modelSuggestions,
         )
         Spacer(Modifier.weight(1f, fill = true))
-
         val onValidate: () -> Unit = {
             selectViewModel.updateModelTrims()
             onValidateButtonClicked()
@@ -92,8 +92,7 @@ fun SelectMake(
             },
             label = { Text(stringResource(id = R.string.select_make)) },
             singleLine = true,
-            modifier = Modifier
-                .fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(),
             trailingIcon = {
                 Icon(
                     imageVector = Icons.Default.ArrowDropDown,
@@ -107,7 +106,7 @@ fun SelectMake(
                 Card(
                     modifier = Modifier
                         .heightIn(max = 200.dp)
-                        .border(1.dp, Color.Gray, RoundedCornerShape(4.dp))
+                        .border(1.dp, Color.Gray, RoundedCornerShape(4.dp)),
                 ) {
                     LazyColumn {
                         items(suggestions) { make ->
@@ -148,8 +147,7 @@ fun SelectModel(
             },
             label = { Text(stringResource(id = R.string.select_model)) },
             singleLine = true,
-            modifier = Modifier
-                .fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(),
             trailingIcon = {
                 Icon(
                     imageVector = Icons.Default.ArrowDropDown,

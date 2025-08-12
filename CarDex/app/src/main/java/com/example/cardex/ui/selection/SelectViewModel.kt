@@ -13,9 +13,8 @@ class SelectViewModel(
     private val repository: CarRepository = CarRepository()
 ) : ViewModel() {
 
-    private var allMakes = mutableStateOf<List<MakeResponse>> (emptyList())
-    private var allModels = mutableStateOf<List<ModelResponse>> (emptyList())
-
+    private val allMakes = mutableStateOf<List<MakeResponse>> (emptyList())
+    private val allModels = mutableStateOf<List<ModelResponse>> (emptyList())
 
     private val _selectedMake = mutableStateOf("")
     val selectedMake: State<String> = _selectedMake
@@ -41,7 +40,7 @@ class SelectViewModel(
 
     private var modelTrims: List<ModelResponse> = emptyList()
 
-    private var _modelYears: MutableList<String> = mutableListOf()
+    private val _modelYears: MutableList<String> = mutableListOf()
     val modelYears: List<String> get() = _modelYears
 
     private val _selectedYear = mutableStateOf("")
@@ -67,8 +66,14 @@ class SelectViewModel(
             }
         }
 
+    val isTrimsExist : Boolean
+        get() = modelTrims.isNotEmpty()
+
     val isYearSelected : Boolean
         get() = _selectedYear.value.isNotBlank()
+
+    val isTrimSelected : Boolean
+        get() = _selectedTrim.value.isNotBlank()
 
     init {
         viewModelScope.launch {
@@ -115,6 +120,7 @@ class SelectViewModel(
     fun updateModelTrims() {
         viewModelScope.launch {
             modelTrims = repository.getTrims(_selectedMake.value, _selectedModel.value).trims
+            _selectedTrim.value = ""
             updateModelYears()
         }
     }
@@ -123,7 +129,7 @@ class SelectViewModel(
         _selectedYear.value = ""
         _modelYears.clear()
         modelTrims.forEach{
-            if (it.year != null && !_modelYears.contains(it.year)) {
+            if (it.year != null && it.trim != null && !_modelYears.contains(it.year)) {
                 _modelYears.add(it.year)
             }
         }

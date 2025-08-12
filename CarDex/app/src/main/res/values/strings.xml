@@ -7,4 +7,8 @@
     <string name="select_year">Année</string>
     <string name="select_trim">Version/Finition</string>
     <string name="validate_car">Choisir ce véhicule</string>
+    <string name="save_car">Enregistrer la voiture</string>
+    <string name="no_trim_title">Aucune version disponible</string>
+    <string name="no_trim_message">Aucune version du modèle de la voiture sélectionné n\'est disponible.
+        Veuillez sélectionner un autre modèle de voiture</string>
 </resources>
