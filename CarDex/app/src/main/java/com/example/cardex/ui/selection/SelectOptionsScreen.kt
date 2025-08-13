@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.cardex.R
+import com.example.cardex.network.ModelResponse
 
 @Composable
 fun SelectOptionsScreen(
@@ -51,6 +52,8 @@ fun SelectOptionsScreen(
     val selectedTrim by selectViewModel.selectedTrim
     val isTrimSelected = selectViewModel.isTrimSelected
     val yearTrims = selectViewModel.yearTrims
+
+    val isCarAlreadySaved by selectViewModel.isCarAlreadySaved
 
     Column(
         Modifier
@@ -73,18 +76,33 @@ fun SelectOptionsScreen(
                 onOptionChange = { yearQuery -> selectViewModel.onYearChange(yearQuery) },
                 label = stringResource(id = R.string.select_year),
                 options = modelYears,
-                enabled = true
+                enabled = true,
+                optionLabel = { it }
             )
             SelectOptionMenu(
                 selectedOption = selectedTrim,
-                onOptionChange = { trimQuery -> selectViewModel.onTrimChange(trimQuery) },
+                onOptionChange = { trimModel: ModelResponse -> selectViewModel.onTrimChange(trimModel) },
                 label = stringResource(id = R.string.select_trim),
                 options = yearTrims,
-                enabled = isYearSelected
+                enabled = isYearSelected,
+                optionLabel = { it.trim!! }
             )
             Spacer(Modifier.weight(1f, fill = true))
+            if (isCarAlreadySaved) {
+                val color = MaterialTheme.colorScheme.error
+                Text(
+                    text = stringResource(R.string.car_already_saved_message),
+                    color = color,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
+                )
+            }
+            val onValidateButton : () -> Unit = {
+                selectViewModel.onValidateButtonClick()
+            //    onAddButtonClicked()
+            }
             OptionValidateButton(
-                onclick = onAddButtonClicked,
+                onclick = onValidateButton,
                 canBeClicked = isYearSelected && isTrimSelected
             )
         }
@@ -93,12 +111,13 @@ fun SelectOptionsScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SelectOptionMenu(
+fun <T> SelectOptionMenu(
     selectedOption: String,
-    onOptionChange: (String) -> Unit,
+    onOptionChange: (T) -> Unit,
     label: String,
-    options: List<String>,
+    options: List<T>,
     enabled: Boolean,
+    optionLabel: (T) -> String,
     modifier: Modifier = Modifier
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -127,7 +146,7 @@ fun SelectOptionMenu(
         ) {
             options.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(option) },
+                    text = { Text(optionLabel(option)) },
                     onClick = {
                         onOptionChange(option)
                         expanded = false

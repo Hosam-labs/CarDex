@@ -1,9 +1,11 @@
 package com.example.cardex.ui.selection
 
 import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.cardex.database.Car
 import com.example.cardex.network.MakeResponse
 import com.example.cardex.network.ModelResponse
 import com.example.cardex.repository.CarRepository
@@ -40,8 +42,11 @@ class SelectViewModel : ViewModel() {
 
     private var modelTrims: List<ModelResponse> = emptyList()
 
-    private val _modelYears: MutableList<String> = mutableListOf()
-    val modelYears: List<String> get() = _modelYears
+    private val _modelYears = mutableStateListOf<String>()
+    val modelYears: List<String> = _modelYears
+
+    private val _yearTrims = mutableStateListOf<ModelResponse>()
+    val yearTrims: List<ModelResponse> = _yearTrims
 
     private val _selectedYear = mutableStateOf("")
     val selectedYear: State<String> = _selectedYear
@@ -49,8 +54,7 @@ class SelectViewModel : ViewModel() {
     private val _selectedTrim = mutableStateOf("")
     val selectedTrim: State<String> = _selectedTrim
 
-    private val _yearTrims: MutableList<String> = mutableListOf()
-    val yearTrims: List<String> get() = _yearTrims
+    private var modelId: Int? = null
 
     val isSelectedMakeExist: Boolean
         get() : Boolean {
@@ -75,6 +79,9 @@ class SelectViewModel : ViewModel() {
     val isTrimSelected : Boolean
         get() = _selectedTrim.value.isNotBlank()
 
+    private val _isCarAlreadySaved = mutableStateOf(false)
+    val isCarAlreadySaved: State<Boolean> = _isCarAlreadySaved
+
     init {
         viewModelScope.launch {
             allMakes.value = repository.getMakes().makes
@@ -98,39 +105,89 @@ class SelectViewModel : ViewModel() {
     }
 
     fun onYearChange(selectedYear: String) {
-        _selectedYear.value = selectedYear
+        _selectedYear.value = selectedYear.toString()
         _selectedTrim.value = ""
+        modelId = null
         _yearTrims.clear()
+        _isCarAlreadySaved.value = false
+
+        _yearTrims.addAll(modelTrims.filter { it.year == selectedYear })
+//        viewModelScope.launch {
+//            _yearTrims.addAll( repository.getTrimsByYear(
+//                _selectedMake.value,
+//                _selectedModel.value,
+//                _selectedYear.value
+//            ).trims.filter { !it.trim.isNullOrBlank() } )
+//        }
+    }
+
+    fun onTrimChange(modelTrim: ModelResponse) {
+        modelId = modelTrim.modelId
+        _selectedTrim.value = modelTrim.trim!!
+        _isCarAlreadySaved.value = false
+    }
+
+    fun onValidateButtonClick() {
         viewModelScope.launch {
-            repository.getTrimsByYear(_selectedMake.value,
-                _selectedModel.value,
-                _selectedYear.value
-            ).trims.forEach {
-                if (it.trim != null) {
-                    _yearTrims.add(it.trim)
-                }
+            if (modelId?.let { repository.isModelAlreadySaved(it) } == true) {
+                _isCarAlreadySaved.value = true
+            } else {
+                val model = modelId?.let { repository.getModel(it) }
+
+                val car = Car(
+                    modelId = modelId!!,
+                    make = _selectedMake.value,
+                    model = _selectedModel.value,
+                    trim = _selectedTrim.value,
+                    body = model?.body,
+                    enginePosition = model?.enginePosition,
+                    engineLiter = model?.engineLiter,
+                    engineDisplacementCc = model?.engineDisplacementCc,
+                    cylindersCount = model?.cylindersCount,
+                    enginePowerKw = model?.enginePowerKw,
+                    enginePowerHp = model?.enginePowerHp,
+                    engineTorqueNm = model?.engineTorqueNm,
+                    engineFuel = model?.engineFuel,
+                    zeroTo100S = model?.zeroTo100S,
+                    topSpeedKmh = model?.topSpeedKmh,
+                    wheelDriveSystem = model?.wheelDriveSystem,
+                    transmission = model?.transmission,
+                    seatsCount = model?.seatsCount,
+                    doorsCount = model?.doorsCount,
+                    weightKg = model?.weightKg,
+                    lengthMm = model?.lengthMm,
+                    widthMm = model?.widthMm,
+                    heightMm = model?.heightMm,
+                    wheelbaseMm = model?.wheelbaseMm,
+                    cityFuelLPer100 = model?.cityFuelLPer100,
+                    mixedFuelLPer100 = model?.mixedFuelLPer100,
+                    fuelCapacityL = model?.fuelCapacityL,
+                    co2GPerKm = model?.co2GPerKm,
+                    year = model?.year!!
+                )
+                repository.saveCar(car)
             }
         }
     }
 
-    fun onTrimChange(selectedTrim: String) {
-        _selectedTrim.value = selectedTrim
-    }
-
     fun updateModelTrims() {
+        _selectedTrim.value = ""
+        _selectedYear.value = ""
+        _modelYears.clear()
+        _isCarAlreadySaved.value = false
+        //modelTrims = emptyList()
+
         viewModelScope.launch {
             modelTrims = repository.getTrims(_selectedMake.value, _selectedModel.value).trims
-            _selectedTrim.value = ""
+                .filter { !it.year.isNullOrBlank() && !it.trim.isNullOrBlank() }
             updateModelYears()
         }
     }
 
     private fun updateModelYears() {
-        _selectedYear.value = ""
-        _modelYears.clear()
         modelTrims.forEach{
-            if (it.year != null && it.trim != null && !_modelYears.contains(it.year)) {
-                _modelYears.add(it.year)
+            if (!_modelYears.contains(it.year)) {
+                _modelYears.add(it.year!!)
             }
         }
     }

@@ -5,21 +5,15 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity
-    (
-    tableName = "Cars",
-    indices = [Index(
-        value = ["modelId"],
-        unique = true
-    )]
-)
+    (tableName = "Cars")
 data class Car(
     @PrimaryKey
-    val modelId: String,
+    val modelId: Int,
 
-    val makeName: String,
-    val modelName: String,
+    val make: String,
+    val model: String,
     val trim: String,
-    val year: Int,
+    val year: String,
     val body: String?,
 
     val enginePosition: String?,
@@ -29,11 +23,10 @@ data class Car(
     val enginePowerKw: Int?,
     val enginePowerHp: Int?,
     val engineTorqueNm: Int?,
-    val engineMaxRPM: String?,
     val engineFuel: String?,
 
     val topSpeedKmh: Int?,
-    val zeroTo100S: Int?,
+    val zeroTo100S: Double?,
 
     val wheelDriveSystem: String?,
     val transmission: String?,

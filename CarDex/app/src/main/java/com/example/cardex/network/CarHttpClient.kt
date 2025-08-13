@@ -20,4 +20,7 @@ interface CarHttpClient {
         @Query("make") make : String,
         @Query("model") model : String,
         @Query("year") year : String) : TrimsResponse
+
+    @GET("?cmd=getModel")
+    suspend fun getModel( @Query("model") modelId: Int) : List<ModelResponse>
 }

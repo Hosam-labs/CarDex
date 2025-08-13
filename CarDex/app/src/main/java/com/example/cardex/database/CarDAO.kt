@@ -8,11 +8,14 @@ import androidx.room.Query
 @Dao
 interface CarDAO {
 
-    @Query("SELECT * FROM Cars ORDER BY makeName, modelName, year DESC")
+    @Query("SELECT * FROM Cars ORDER BY make, model, year DESC")
     suspend fun getAllCars() : List<Car>
 
     @Query("SELECT * FROM Cars WHERE modelId = :id")
-    suspend fun getCarById(id: Int) : Car
+    suspend fun getCarByModelId(id: Int) : Car
+
+    @Query("SELECT EXISTS(SELECT 1 FROM Cars WHERE modelId = :id)")
+    suspend fun isModelAlreadySaved(id: Int): Boolean
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun saveCar(car: Car)
