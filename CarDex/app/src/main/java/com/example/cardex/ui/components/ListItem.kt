@@ -35,7 +35,7 @@ fun CarListItem(
             Text("$year • $trim")
         },
         trailingContent = {
-            Icon(Icons.Default.ChevronRight, contentDescription = null)
+            Icon(Icons.Filled.ChevronRight, contentDescription = null)
         },
         modifier = Modifier
             .fillMaxWidth()

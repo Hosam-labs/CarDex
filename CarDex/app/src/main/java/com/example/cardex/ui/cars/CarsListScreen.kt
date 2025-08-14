@@ -17,8 +17,8 @@ import com.example.cardex.ui.components.EmptyStateCard
 
 @Composable
 fun CarsListScreen(
-    modifier: Modifier = Modifier,
-    carsViewModel: CarsViewModel
+    carsViewModel: CarsViewModel,
+    modifier: Modifier = Modifier
 ) {
     val cars by carsViewModel.cars
 

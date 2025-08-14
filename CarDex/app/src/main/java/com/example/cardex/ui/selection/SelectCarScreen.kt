@@ -15,9 +15,9 @@ import com.example.cardex.ui.components.ValidateButton
 
 @Composable
 fun SelectCarScreen(
+    selectViewModel: SelectViewModel,
     modifier: Modifier = Modifier,
     onValidateButtonClicked: () -> Unit = {},
-    selectViewModel: SelectViewModel
 ) {
     val makeSuggestions = selectViewModel.makeSuggestions
     val selectedMake by selectViewModel.selectedMake
