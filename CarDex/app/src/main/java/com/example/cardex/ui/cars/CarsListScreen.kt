@@ -18,7 +18,8 @@ import com.example.cardex.ui.components.EmptyStateCard
 @Composable
 fun CarsListScreen(
     carsViewModel: CarsViewModel,
-    modifier: Modifier = Modifier
+    onCarClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val cars by carsViewModel.cars
 
@@ -36,13 +37,19 @@ fun CarsListScreen(
             )
         } else {
             LazyColumn {
-                items(cars) { car ->
+                items(
+                    items = cars,
+                    key = { it.modelId }
+                ) { car ->
                     CarListItem(
                         make = car.make,
                         model = car.model,
                         year  = car.year,
                         trim  = car.trim,
-                        onClick = { }
+                        onItemClick = {
+                            carsViewModel.onCarClick(car.modelId)
+                            onCarClick()
+                        }
                     )
                 }
             }

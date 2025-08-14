@@ -28,6 +28,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.cardex.R
+import com.example.cardex.ui.cars.CarDetailScreen
 import com.example.cardex.ui.cars.CarsListScreen
 import com.example.cardex.ui.cars.CarsViewModel
 import com.example.cardex.ui.selection.SelectCarScreen
@@ -37,7 +38,8 @@ import com.example.cardex.ui.selection.SelectViewModel
 enum class CarDexScreens(@StringRes val title: Int) {
     CarSelect(title = R.string.select_car_screen),
     OptionsSelect(title = R.string.select_options_screen),
-    CarsList(title = R.string.cars_list_screen)
+    CarsList(title = R.string.cars_list_screen),
+    CarDetail(title = R.string.car_detail_screen)
 }
 
 private data class NavItem(
@@ -134,6 +136,15 @@ fun CarDexApp(
             }
             composable(CarDexScreens.CarsList.name) {
                 CarsListScreen(
+                    carsViewModel = carsViewModel,
+                    onCarClick = { navController.navigate(CarDexScreens.CarDetail.name) },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding),
+                )
+            }
+            composable(CarDexScreens.CarDetail.name) {
+                CarDetailScreen(
                     carsViewModel = carsViewModel,
                     modifier = Modifier
                         .fillMaxSize()

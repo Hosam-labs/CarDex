@@ -15,9 +15,16 @@ class CarsViewModel : ViewModel() {
     private val _cars = mutableStateOf<List<Car>> (emptyList())
     val cars : State<List<Car>> = _cars
 
+    private var _clickedCarModelId: Int = 0
+    val clickedCarModelId: Int get() = _clickedCarModelId
+
     init {
         viewModelScope.launch {
             _cars.value = repository.getCars()
         }
+    }
+
+    fun onCarClick(modelId: Int) {
+        _clickedCarModelId = modelId
     }
 }

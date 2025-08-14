@@ -21,7 +21,7 @@ fun CarListItem(
     model: String,
     year: String,
     trim: String,
-    onClick: () -> Unit,
+    onItemClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     ListItem(
@@ -39,7 +39,7 @@ fun CarListItem(
         },
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .clickable(onClick = onItemClick)
             .padding(horizontal = 8.dp, vertical = 4.dp)
     )
 }

@@ -3,6 +3,7 @@
     <string name="select_car_screen">Recherche d\'une voiture</string>
     <string name="select_options_screen">Sélection des options</string>
     <string name="cars_list_screen">Liste de voitures</string>
+    <string name="car_detail_screen">Détail d\'une voiture</string>
     <string name="search_nav">Recherche</string>
     <string name="cars_nav">Voitures</string>
     <string name="select_make">Marque</string>
