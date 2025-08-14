@@ -15,7 +15,7 @@ interface CarDAO {
     suspend fun getCarByModelId(id: Int) : Car
 
     @Query("SELECT EXISTS(SELECT 1 FROM Cars WHERE modelId = :id)")
-    suspend fun isModelAlreadySaved(id: Int): Boolean
+    suspend fun isModelAlreadySaved(id: Int?): Boolean
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun saveCar(car: Car)

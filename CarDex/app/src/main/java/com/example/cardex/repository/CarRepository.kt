@@ -33,7 +33,7 @@ object CarRepository {
         return  carClient.getTrims(make, model)
     }
 
-    suspend fun getModel(modelId: Int) : ModelResponse {
+    suspend fun getModel(modelId: Int?) : ModelResponse {
         val modelList = carClient.getModel(modelId)
         return modelList.first()
     }
@@ -53,7 +53,7 @@ object CarRepository {
         return carDatabase?.carDAO()?.getCarByModelId(modelId)
     }
 
-    suspend fun isModelAlreadySaved(modelId: Int) : Boolean? {
+    suspend fun isModelAlreadySaved(modelId: Int?) : Boolean? {
         return carDatabase?.carDAO()?.isModelAlreadySaved(modelId)
     }
 

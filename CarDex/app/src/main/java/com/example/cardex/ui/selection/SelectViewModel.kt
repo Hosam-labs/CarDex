@@ -105,7 +105,7 @@ class SelectViewModel : ViewModel() {
     }
 
     fun onYearChange(selectedYear: String) {
-        _selectedYear.value = selectedYear.toString()
+        _selectedYear.value = selectedYear
         _selectedTrim.value = ""
         modelId = null
         _yearTrims.clear()
@@ -123,47 +123,47 @@ class SelectViewModel : ViewModel() {
 
     fun onTrimChange(modelTrim: ModelResponse) {
         modelId = modelTrim.modelId
-        _selectedTrim.value = modelTrim.trim!!
+        _selectedTrim.value = modelTrim.trim.orEmpty()
         _isCarAlreadySaved.value = false
     }
 
     fun onValidateButtonClick() {
         viewModelScope.launch {
-            if (modelId?.let { repository.isModelAlreadySaved(it) } == true) {
+            if (repository.isModelAlreadySaved(modelId) == true) {
                 _isCarAlreadySaved.value = true
             } else {
-                val model = modelId?.let { repository.getModel(it) }
+                val model = repository.getModel(modelId = modelId)
 
                 val car = Car(
                     modelId = modelId!!,
                     make = _selectedMake.value,
                     model = _selectedModel.value,
                     trim = _selectedTrim.value,
-                    body = model?.body,
-                    enginePosition = model?.enginePosition,
-                    engineLiter = model?.engineLiter,
-                    engineDisplacementCc = model?.engineDisplacementCc,
-                    cylindersCount = model?.cylindersCount,
-                    enginePowerKw = model?.enginePowerKw,
-                    enginePowerHp = model?.enginePowerHp,
-                    engineTorqueNm = model?.engineTorqueNm,
-                    engineFuel = model?.engineFuel,
-                    zeroTo100S = model?.zeroTo100S,
-                    topSpeedKmh = model?.topSpeedKmh,
-                    wheelDriveSystem = model?.wheelDriveSystem,
-                    transmission = model?.transmission,
-                    seatsCount = model?.seatsCount,
-                    doorsCount = model?.doorsCount,
-                    weightKg = model?.weightKg,
-                    lengthMm = model?.lengthMm,
-                    widthMm = model?.widthMm,
-                    heightMm = model?.heightMm,
-                    wheelbaseMm = model?.wheelbaseMm,
-                    cityFuelLPer100 = model?.cityFuelLPer100,
-                    mixedFuelLPer100 = model?.mixedFuelLPer100,
-                    fuelCapacityL = model?.fuelCapacityL,
-                    co2GPerKm = model?.co2GPerKm,
-                    year = model?.year!!
+                    body = model.body,
+                    enginePosition = model.enginePosition,
+                    engineLiter = model.engineLiter,
+                    engineDisplacementCc = model.engineDisplacementCc,
+                    cylindersCount = model.cylindersCount,
+                    enginePowerKw = model.enginePowerKw,
+                    enginePowerHp = model.enginePowerHp,
+                    engineTorqueNm = model.engineTorqueNm,
+                    engineFuel = model.engineFuel,
+                    zeroTo100S = model.zeroTo100S,
+                    topSpeedKmh = model.topSpeedKmh,
+                    wheelDriveSystem = model.wheelDriveSystem,
+                    transmission = model.transmission,
+                    seatsCount = model.seatsCount,
+                    doorsCount = model.doorsCount,
+                    weightKg = model.weightKg,
+                    lengthMm = model.lengthMm,
+                    widthMm = model.widthMm,
+                    heightMm = model.heightMm,
+                    wheelbaseMm = model.wheelbaseMm,
+                    cityFuelLPer100 = model.cityFuelLPer100,
+                    mixedFuelLPer100 = model.mixedFuelLPer100,
+                    fuelCapacityL = model.fuelCapacityL,
+                    co2GPerKm = model.co2GPerKm,
+                    year = model.year!!
                 )
                 repository.saveCar(car)
             }
