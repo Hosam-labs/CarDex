@@ -127,7 +127,7 @@ class SelectViewModel : ViewModel() {
         _isCarAlreadySaved.value = false
     }
 
-    fun onValidateButtonClick() {
+    fun onValidateButtonClick(onValidateButtonClick: () -> Unit) {
         viewModelScope.launch {
             if (repository.isModelAlreadySaved(modelId) == true) {
                 _isCarAlreadySaved.value = true
@@ -166,6 +166,8 @@ class SelectViewModel : ViewModel() {
                     year = model.year!!
                 )
                 repository.saveCar(car)
+                _isCarAlreadySaved.value = false
+                onValidateButtonClick()
             }
         }
     }

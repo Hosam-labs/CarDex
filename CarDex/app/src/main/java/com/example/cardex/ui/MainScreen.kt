@@ -15,13 +15,16 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.cardex.R
+import com.example.cardex.ui.cars.CarsListScreen
+import com.example.cardex.ui.cars.CarsViewModel
 import com.example.cardex.ui.selection.SelectCarScreen
 import com.example.cardex.ui.selection.SelectOptionsScreen
 import com.example.cardex.ui.selection.SelectViewModel
 
 enum class CarDexScreens(@StringRes val title: Int) {
     SelectCar(title = R.string.select_car_screen),
-    SelectOptions(title = R.string.select_options_screen)
+    SelectOptions(title = R.string.select_options_screen),
+    CarsList(title = R.string.cars_list_screen)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -31,6 +34,7 @@ fun CarDexApp(
 ) {
     val navController = rememberNavController()
     val selectViewModel: SelectViewModel = viewModel()
+    val carsViewModel: CarsViewModel = viewModel()
 
     Scaffold(
         modifier = modifier,
@@ -58,11 +62,19 @@ fun CarDexApp(
             }
             composable(CarDexScreens.SelectOptions.name) {
                 SelectOptionsScreen(
-                    onAddButtonClicked = {},
+                    onValidateButtonClicked = { navController.navigate(CarDexScreens.CarsList.name) },
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding),
                     selectViewModel = selectViewModel
+                )
+            }
+            composable(CarDexScreens.CarsList.name) {
+                CarsListScreen(
+                    carsViewModel = carsViewModel,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding),
                 )
             }
         }

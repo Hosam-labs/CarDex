@@ -21,7 +21,7 @@ import com.example.cardex.ui.components.ValidateButton
 @Composable
 fun SelectOptionsScreen(
     modifier: Modifier = Modifier,
-    onAddButtonClicked: () -> Unit = {},
+    onValidateButtonClicked: () -> Unit = {},
     selectViewModel: SelectViewModel
 ) {
     val make by selectViewModel.selectedMake
@@ -82,8 +82,9 @@ fun SelectOptionsScreen(
                 )
             }
             val onValidateButton : () -> Unit = {
-                selectViewModel.onValidateButtonClick()
-            //    onAddButtonClicked()
+                selectViewModel.onValidateButtonClick(
+                    onValidateButtonClicked
+                )
             }
             ValidateButton(
                 text = stringResource(id = R.string.save_car),
