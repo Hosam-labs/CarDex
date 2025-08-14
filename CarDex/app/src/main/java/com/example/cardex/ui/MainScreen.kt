@@ -17,15 +17,16 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import com.example.cardex.R
 import com.example.cardex.ui.cars.CarDetailScreen
@@ -44,6 +45,7 @@ enum class CarDexScreens(@StringRes val title: Int) {
 
 private data class NavItem(
     val route: String,
+    val startDestination: String,
     val label: String,
     val iconFilled: ImageVector,
     val iconOutlined: ImageVector
@@ -55,25 +57,31 @@ fun CarDexApp(
     modifier: Modifier = Modifier
 ) {
     val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = backStackEntry?.destination
+
     val selectViewModel: SelectViewModel = viewModel()
     val carsViewModel: CarsViewModel = viewModel()
 
+    val searchGraph = "search"
+    val carsGraph = "cars"
+
     val navItems = listOf(
         NavItem(
-            route = CarDexScreens.CarSelect.name,
+            route = searchGraph,
+            startDestination = CarDexScreens.CarSelect.name,
             label = stringResource(id = R.string.search_nav),
             iconFilled = Icons.Filled.Search,
             iconOutlined = Icons.Outlined.Search
         ),
         NavItem(
-            route = CarDexScreens.CarsList.name,
+            route = carsGraph,
+            startDestination = CarDexScreens.CarsList.name,
             label = stringResource(id = R.string.cars_nav),
             iconFilled = Icons.Filled.DirectionsCar,
             iconOutlined = Icons.Outlined.DirectionsCar
         )
     )
-
-    var selectedIndex by remember { mutableIntStateOf(0) }
 
     Scaffold(
         modifier = modifier,
@@ -84,19 +92,31 @@ fun CarDexApp(
         },
         bottomBar = {
             NavigationBar {
-                navItems.forEachIndexed { index, navItem ->
-                    val isSelected = selectedIndex == index
+                navItems.forEach { navItem ->
+                    val selected = currentDestination
+                        ?.hierarchy
+                        ?.any { it.route == navItem.route } == true
                     NavigationBarItem(
-                        selected = isSelected,
+                        selected = selected,
                         onClick = {
-                            if (!isSelected) {
-                                selectedIndex = index
-                                navController.navigate(navItem.route)
+                            if (selected) {
+                                navController.popBackStack(
+                                    navItem.startDestination,
+                                    inclusive = false
+                                )
+                            } else {
+                                navController.navigate(navItem.route) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                    saveState = true
+                            }
+                                launchSingleTop = true
+                                restoreState = false
+                                }
                             }
                         },
                         icon = {
                             Icon(
-                                imageVector = if (isSelected) navItem.iconFilled else navItem.iconOutlined,
+                                imageVector = if (selected) navItem.iconFilled else navItem.iconOutlined,
                                 contentDescription = navItem.label
                             )
                         },
@@ -108,48 +128,55 @@ fun CarDexApp(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = CarDexScreens.CarSelect.name,
+            startDestination = searchGraph,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            composable(CarDexScreens.CarSelect.name) {
-                SelectCarScreen(
-                    selectViewModel = selectViewModel,
-                    onValidateButtonClicked = { navController.navigate(CarDexScreens.OptionsSelect.name) },
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                )
+            navigation(
+                route = searchGraph,
+                startDestination = CarDexScreens.CarSelect.name
+            ) {
+                composable(CarDexScreens.CarSelect.name) {
+                    SelectCarScreen(
+                        selectViewModel = selectViewModel,
+                        onValidateButtonClicked = { navController.navigate(CarDexScreens.OptionsSelect.name) },
+                        modifier = Modifier
+                    )
+                }
+                composable(CarDexScreens.OptionsSelect.name) {
+                    SelectOptionsScreen(
+                        selectViewModel = selectViewModel,
+                        onValidateButtonClicked = {
+                            navController.navigate(carsGraph) {
+                                popUpTo(navController.graph.findStartDestination().id) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = false
+                            }
+                        },
+                        modifier = Modifier
+                    )
+                }
             }
-            composable(CarDexScreens.OptionsSelect.name) {
-                SelectOptionsScreen(
-                    selectViewModel = selectViewModel,
-                    onValidateButtonClicked = {
-                        navController.navigate(CarDexScreens.CarsList.name)
-                        selectedIndex = 1
-                    },
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                )
-            }
-            composable(CarDexScreens.CarsList.name) {
-                CarsListScreen(
-                    carsViewModel = carsViewModel,
-                    onCarClick = { navController.navigate(CarDexScreens.CarDetail.name) },
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
-                )
-            }
-            composable(CarDexScreens.CarDetail.name) {
-                CarDetailScreen(
-                    carsViewModel = carsViewModel,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
-                )
+            navigation(
+                route = carsGraph,
+                startDestination = CarDexScreens.CarsList.name
+            ) {
+                composable(CarDexScreens.CarsList.name) {
+                    CarsListScreen(
+                        carsViewModel = carsViewModel,
+                        onCarClick = { navController.navigate(CarDexScreens.CarDetail.name) },
+                        modifier = Modifier
+                    )
+                }
+                composable(CarDexScreens.CarDetail.name) {
+                    CarDetailScreen(
+                        carsViewModel = carsViewModel,
+                        modifier = Modifier
+                    )
+                }
             }
         }
     }
