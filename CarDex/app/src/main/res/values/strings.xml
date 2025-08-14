@@ -12,5 +12,7 @@
     <string name="no_trim_title">Aucune version disponible</string>
     <string name="no_trim_message">Aucune version du modèle de la voiture sélectionné n\'est disponible.
         Veuillez sélectionner un autre modèle de voiture</string>
+    <string name="no_cars_title">Aucune voiture enregistré</string>
+    <string name="no_cars_message">Veuillez enregistrer des véhicules</string>
     <string name="car_already_saved_message">La version de la voiture sélectionnée est déjà enregistré.</string>
 </resources>

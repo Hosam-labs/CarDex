@@ -46,7 +46,8 @@ fun CarDexApp(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = CarDexScreens.SelectCar.name,
+            //startDestination = CarDexScreens.SelectCar.name,
+            startDestination = CarDexScreens.CarsList.name,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)

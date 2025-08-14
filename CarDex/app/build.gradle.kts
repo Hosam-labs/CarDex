@@ -75,6 +75,11 @@ dependencies {
     implementation("com.squareup.okhttp3:logging-interceptor:4.9.3")
     // KotlinJsonAdapterFactory
     implementation("com.squareup.moshi:moshi-kotlin:1.14.0")
+    // Icone
+    implementation(libs.androidx.compose.bom.vversion)
+    implementation(libs.androidx.material.icons.extended)
+
+
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

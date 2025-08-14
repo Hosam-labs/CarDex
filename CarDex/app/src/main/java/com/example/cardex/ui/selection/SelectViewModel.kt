@@ -138,6 +138,7 @@ class SelectViewModel : ViewModel() {
                     modelId = modelId!!,
                     make = _selectedMake.value,
                     model = _selectedModel.value,
+                    year = _selectedYear.value,
                     trim = _selectedTrim.value,
                     body = model.body,
                     enginePosition = model.enginePosition,
@@ -162,8 +163,7 @@ class SelectViewModel : ViewModel() {
                     cityFuelLPer100 = model.cityFuelLPer100,
                     mixedFuelLPer100 = model.mixedFuelLPer100,
                     fuelCapacityL = model.fuelCapacityL,
-                    co2GPerKm = model.co2GPerKm,
-                    year = model.year!!
+                    co2GPerKm = model.co2GPerKm
                 )
                 repository.saveCar(car)
                 _isCarAlreadySaved.value = false
