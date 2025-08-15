@@ -14,7 +14,10 @@ data class Car(
     val model: String,
     val trim: String,
     val year: String,
+
     val body: String?,
+    val seatsCount: Int?,
+    val doorsCount: Int?,
 
     val enginePosition: String?,
     val engineLiter: Double?,
@@ -31,8 +34,6 @@ data class Car(
     val wheelDriveSystem: String?,
     val transmission: String?,
 
-    val seatsCount: Int?,
-    val doorsCount: Int?,
     val weightKg: Int?,
     val lengthMm: Int?,
     val widthMm: Int?,

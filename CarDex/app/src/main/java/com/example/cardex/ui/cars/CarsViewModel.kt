@@ -18,6 +18,9 @@ class CarsViewModel : ViewModel() {
     private var _clickedCarModelId: Int = 0
     val clickedCarModelId: Int get() = _clickedCarModelId
 
+    private var _car : Car? = null
+    val car : Car? get() = _car
+
     init { refresh() }
 
     fun refresh() {
@@ -28,5 +31,8 @@ class CarsViewModel : ViewModel() {
 
     fun onCarClick(modelId: Int) {
         _clickedCarModelId = modelId
+        viewModelScope.launch {
+            _car = repository.getCarByModelId(modelId)!!
+        }
     }
 }
