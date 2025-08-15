@@ -96,13 +96,6 @@ fun <T> SelectOptionDropdown(
             readOnly = true,
             label = { Text(text = label) },
             enabled = enabled,
-            trailingIcon = {
-                Icon(
-                    imageVector = Icons.Filled.ArrowDropDown,
-                    contentDescription = null,
-                    modifier = Modifier.clickable(enabled) { expanded = !expanded }
-                )
-            },
             modifier = Modifier
                 .menuAnchor()
                 .fillMaxWidth()

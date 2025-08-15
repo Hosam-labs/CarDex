@@ -21,6 +21,9 @@ class CarsViewModel : ViewModel() {
     private var _car : Car? = null
     val car : Car? get() = _car
 
+    val isCarSaved: Boolean
+        get() = _cars.value.isEmpty()
+
     init { refresh() }
 
     fun refresh() {

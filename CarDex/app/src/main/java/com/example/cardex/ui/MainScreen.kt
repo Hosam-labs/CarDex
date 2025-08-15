@@ -4,8 +4,10 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CompareArrows
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.CompareArrows
 import androidx.compose.material.icons.outlined.DirectionsCar
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -32,6 +34,8 @@ import com.example.cardex.R
 import com.example.cardex.ui.cars.CarDetailScreen
 import com.example.cardex.ui.cars.CarsListScreen
 import com.example.cardex.ui.cars.CarsViewModel
+import com.example.cardex.ui.compare.CarsCompareScreen
+import com.example.cardex.ui.compare.CarsCompareViewModel
 import com.example.cardex.ui.selection.SelectCarScreen
 import com.example.cardex.ui.selection.SelectOptionsScreen
 import com.example.cardex.ui.selection.SelectViewModel
@@ -40,7 +44,8 @@ enum class CarDexScreens(@StringRes val title: Int) {
     CarSelect(title = R.string.select_car_screen),
     OptionsSelect(title = R.string.select_options_screen),
     CarsList(title = R.string.cars_list_screen),
-    CarDetail(title = R.string.car_detail_screen)
+    CarDetail(title = R.string.car_detail_screen),
+    CarsCompare(title = R.string.cars_compare_screen)
 }
 
 private data class NavItem(
@@ -62,9 +67,11 @@ fun CarDexApp(
 
     val selectViewModel: SelectViewModel = viewModel()
     val carsViewModel: CarsViewModel = viewModel()
+    val carsCompareViewModel: CarsCompareViewModel = viewModel()
 
     val searchGraph = "search"
     val carsGraph = "cars"
+    val carsCompareGraph = "compare"
 
     val navItems = listOf(
         NavItem(
@@ -80,6 +87,13 @@ fun CarDexApp(
             label = stringResource(id = R.string.cars_nav),
             iconFilled = Icons.Filled.DirectionsCar,
             iconOutlined = Icons.Outlined.DirectionsCar
+        ),
+        NavItem(
+            route = carsCompareGraph,
+            startDestination = CarDexScreens.CarsCompare.name,
+            label = stringResource(id = R.string.cars_compare_nav),
+            iconFilled = Icons.Filled.CompareArrows,
+            iconOutlined = Icons.Outlined.CompareArrows
         )
     )
 
@@ -174,6 +188,17 @@ fun CarDexApp(
                 composable(CarDexScreens.CarDetail.name) {
                     CarDetailScreen(
                         carsViewModel = carsViewModel,
+                        modifier = Modifier
+                    )
+                }
+            }
+            navigation(
+                route = carsCompareGraph,
+                startDestination = CarDexScreens.CarsCompare.name
+            ) {
+                composable(CarDexScreens.CarsCompare.name) {
+                    CarsCompareScreen(
+                        carsCompareViewModel = carsCompareViewModel,
                         modifier = Modifier
                     )
                 }

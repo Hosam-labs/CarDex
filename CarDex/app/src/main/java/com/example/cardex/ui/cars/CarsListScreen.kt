@@ -23,6 +23,7 @@ fun CarsListScreen(
     modifier: Modifier = Modifier,
 ) {
     val cars by carsViewModel.cars
+    val isCarSaved = carsViewModel.isCarSaved
     
     LaunchedEffect(Unit) {
         carsViewModel.refresh()
@@ -35,7 +36,7 @@ fun CarsListScreen(
     ) {
         Text(text = stringResource(id = R.string.cars_list_screen))
 
-        if (cars.isEmpty()) {
+        if (isCarSaved) {
             EmptyStateCard(
                 title = stringResource(R.string.no_cars_title),
                 message = stringResource(R.string.no_cars_message)
