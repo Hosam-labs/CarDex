@@ -27,6 +27,7 @@ import com.example.cardex.ui.components.SpecSectionCard
 import com.example.cardex.ui.specs.SpecCategory
 import com.example.cardex.ui.specs.buildSpecCategories
 import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
@@ -46,10 +47,10 @@ fun CarsCompareScreen(
         "${car.make} ${car.model} - ${car.year} • ${car.trim}"
     }
 
-    val leftCarsOptions: List<Car> = remember(cars, rightSelectedCar) {
+    val leftCarsOptions: List<Car> = rememberSaveable(cars, rightSelectedCar) {
         cars.filterNot { it.modelId == rightSelectedCar?.modelId }
     }
-    val rightCarsOptions: List<Car> = remember(cars, leftSelectedCar) {
+    val rightCarsOptions: List<Car> = rememberSaveable(cars, leftSelectedCar) {
         cars.filterNot { it.modelId == leftSelectedCar?.modelId }
     }
 
