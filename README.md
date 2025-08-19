@@ -4,36 +4,49 @@ Ce dépôt contient les sources du projet.
 
 ---
 
-## **Description**
+## Description
 
-**CarFinder** est une application Android développée en Kotlin qui permet aux utilisateurs de répertorier les véhicules qu'ils ont conduits. Les utilisateurs peuvent s'inscrire, se connecter et ajouter des véhicules à leur collection personnelle. L'application utilise une API pour récupérer des informations détaillées sur les modèles de véhicules. De plus, les utilisateurs peuvent consulter les détails spécifiques de chaque véhicule ajouté.
+**CarFinder** est une application Android (Kotlin + Jetpack Compose) utilisant l'architecture MVVM pour **rechercher**, **enregistrer** et **comparer** des véhicules.  
+Les données techniques proviennent de l’API publique **CarQuery** et sont **persistées en local** avec **Room**.
 
 ---
 
-## **Persistance des données**
+## Fonctionnalités
+
+- **Recherche par marque et modèle**
+  - Saisie assistée (suggestions dynamiques)
+  - Sélection **année** et **version/finition**
+- **Enregistrement local** d’un véhicule (Room)
+- **Liste** des véhicules enregistrés
+- **Détail** d’un véhicule (catégories de specs : moteur, dimensions, perfs, conso…)
+- **Comparaison** côte à côte de 2 véhicules
+- **Navigation** avec Bottom Bar (Recherche / Mes véhicules / Comparer)
+
+---
+
+## Architecture
+
+**MVVM** modulaire, un `ViewModel` par flux fonctionnel :
+
+---
+
+## Persistance des données
 
 L'application conserve les données suivantes :
 
-- **Comptes utilisateurs** : Informations d'authentification et données personnelles.
 - **Liste des véhicules** : Les véhicules ajoutés par chaque utilisateur sont sauvegardés pour un accès ultérieur.
 - **Détails des véhicules** : Informations spécifiques sur chaque véhicule, récupérées via l'API.
 
 ---
 
-## **Authentification**
+## Service REST
 
-L'application utilise **Firebase Authentication** pour gérer de manière sécurisée l'inscription et la connexion des utilisateurs.
+Pour obtenir les données relatives aux modèles de véhicules, l'application utilise l'API publique suivante :
 
----
-
-## **Service REST**
-
-Pour obtenir les données relatives aux modèles de véhicules, l'application utilise l'API publique suivante, qui est complète et facile à utiliser pour ce cas d'utilisation :
-
-- **Lien de l'API** : [https://vpic.nhtsa.dot.gov/api/](https://vpic.nhtsa.dot.gov/api/)
+- **Lien de l'API** : [https://www.carqueryapi.com/api/0.3/](https://www.carqueryapi.com/api/0.3/)
 
 ---
 
 ## **Auteur**
 
-Kanan Hosam g54356
+Kanan Hosam - g54356
