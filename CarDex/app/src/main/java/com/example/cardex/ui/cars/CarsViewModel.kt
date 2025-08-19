@@ -30,7 +30,7 @@ class CarsViewModel : ViewModel() {
 
     fun onCarClick(modelId: Int) {
         viewModelScope.launch {
-            _car = repository.getCarByModelId(modelId)!!
+            _car = repository.getCarByModelId(modelId)
         }
     }
 }

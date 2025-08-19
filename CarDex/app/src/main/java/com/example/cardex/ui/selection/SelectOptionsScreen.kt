@@ -68,7 +68,7 @@ fun SelectOptionsScreen(
                 selectedOption = selectedTrim,
                 onOptionChange = { trimModel: ModelResponse -> selectViewModel.onTrimChange(trimModel) },
                 options = yearTrims,
-                optionLabel = { it.trim!! },
+                optionLabel = { it.trim.orEmpty() },
                 enabled = isYearSelected
             )
             Spacer(Modifier.weight(1f, fill = true))

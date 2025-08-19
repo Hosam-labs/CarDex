@@ -1,7 +1,6 @@
 package com.example.cardex.ui.cars
 
 import android.annotation.SuppressLint
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -21,9 +20,11 @@ fun CarDetailScreen(
     carsViewModel: CarsViewModel,
     modifier: Modifier = Modifier
 ) {
-    val car = carsViewModel.car
+    val car = carsViewModel.car ?: run {
+        return
+    }
 
-    val categories: List<SpecCategory> = remember(car) { buildSpecCategories(car!!) }
+    val categories: List<SpecCategory> = remember(car) { buildSpecCategories(car) }
 
     LazyColumn(
         modifier = modifier,
@@ -32,7 +33,7 @@ fun CarDetailScreen(
         // Titre (header)
         item(key = "title") {
             Text(
-                text = "${car?.make} ${car?.model}",
+                text = "${car.make} ${car.model}",
                 style = MaterialTheme.typography.headlineSmall
             )
         }

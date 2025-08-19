@@ -47,13 +47,12 @@ fun CarsCompareScreen(
     }
 
     val leftCarsOptions: List<Car> = remember(cars, rightSelectedCar) {
-        if (rightSelectedCar == null) cars
-        else cars.filter { it.modelId != rightSelectedCar!!.modelId }
+        cars.filterNot { it.modelId == rightSelectedCar?.modelId }
     }
     val rightCarsOptions: List<Car> = remember(cars, leftSelectedCar) {
-        if (leftSelectedCar == null) cars
-        else cars.filter { it.modelId != leftSelectedCar!!.modelId }
+        cars.filterNot { it.modelId == leftSelectedCar?.modelId }
     }
+
 
     if (!canCompare) {
         EmptyStateCard(

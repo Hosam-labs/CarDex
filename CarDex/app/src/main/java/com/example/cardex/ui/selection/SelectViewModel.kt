@@ -112,13 +112,6 @@ class SelectViewModel : ViewModel() {
         _isCarAlreadySaved.value = false
 
         _yearTrims.addAll(modelTrims.filter { it.year == selectedYear })
-//        viewModelScope.launch {
-//            _yearTrims.addAll( repository.getTrimsByYear(
-//                _selectedMake.value,
-//                _selectedModel.value,
-//                _selectedYear.value
-//            ).trims.filter { !it.trim.isNullOrBlank() } )
-//        }
     }
 
     fun onTrimChange(modelTrim: ModelResponse) {
@@ -129,13 +122,15 @@ class SelectViewModel : ViewModel() {
 
     fun onValidateButtonClick(onValidateButtonClick: () -> Unit) {
         viewModelScope.launch {
-            if (repository.isModelAlreadySaved(modelId) == true) {
+            val id = requireNotNull(modelId)
+
+            if (repository.isModelAlreadySaved(id) == true) {
                 _isCarAlreadySaved.value = true
             } else {
-                val model = repository.getModel(modelId = modelId)
+                val model = repository.getModel(id)
 
                 val car = Car(
-                    modelId = modelId!!,
+                    modelId = id,
                     make = _selectedMake.value,
                     model = _selectedModel.value,
                     year = _selectedYear.value,
@@ -188,8 +183,8 @@ class SelectViewModel : ViewModel() {
 
     private fun updateModelYears() {
         modelTrims.forEach{
-            if (!_modelYears.contains(it.year)) {
-                _modelYears.add(it.year!!)
+            if (!it.year.isNullOrBlank() &&!_modelYears.contains(it.year)) {
+                _modelYears.add(it.year)
             }
         }
     }
