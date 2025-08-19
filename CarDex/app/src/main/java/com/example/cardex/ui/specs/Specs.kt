@@ -1,13 +1,13 @@
 package com.example.cardex.ui.specs
 
-import com.example.cardex.database.Car
+import androidx.annotation.StringRes
 
 data class SpecItem(
-    val label: String,
+    @StringRes val labelRes: Int,
     val value: String
 )
 
 data class SpecCategory(
-    val title: String,
+    @StringRes val titleRes: Int,
     val items: List<SpecItem>
 )

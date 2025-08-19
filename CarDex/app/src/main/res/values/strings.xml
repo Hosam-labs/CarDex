@@ -1,29 +1,82 @@
 <resources>
     <string name="app_name">CarDex</string>
+
+    <!-- Screens names -->
     <string name="select_car_screen">Recherche d\'une voiture</string>
     <string name="select_options_screen">Sélection des options</string>
     <string name="cars_list_screen">Liste de voitures enregistrées</string>
     <string name="car_detail_screen">Détail d\'une voiture</string>
     <string name="cars_compare_screen">Comparaison de voitures</string>
+
+    <!-- Graphs names -->
     <string name="search_nav">Recherche</string>
     <string name="cars_nav">Voitures</string>
     <string name="cars_compare_nav">Comparaison</string>
+
+    <!-- Fields names to select a car -->
     <string name="select_make">Marque</string>
     <string name="select_model">Modèle</string>
     <string name="select_year">Année</string>
     <string name="select_trim">Version/Finition</string>
     <string name="select_car">Voiture</string>
+
+    <!-- Buttons to validate/save a car -->
     <string name="validate_car">Choisir ce véhicule</string>
     <string name="save_car">Enregistrer la voiture</string>
+
+    <!-- Messages and fields in compare screen -->
+    <string name="select_car_message">Sélectionner une voiture</string>
+    <string name="select_left_car">Voiture A</string>
+    <string name="select_right_car">Voiture B</string>
+
+    <!-- Categories of car comparison -->
+    <string name="car_category_general">Général</string>
+    <string name="car_category_body">Carrosserie</string>
+    <string name="car_category_engine">Moteur</string>
+    <string name="car_category_performance">Performance</string>
+    <string name="car_category_transmission">Transmission</string>
+    <string name="car_category_dimensions_weight">Dimensions &amp; poids</string>
+    <string name="car_category_consumption_emissions">Consommation &amp; émissions</string>
+
+    <!-- Car labels -->
+    <string name="car_trim">Finition</string>
+    <string name="car_year">Année</string>
+    <string name="car_body">Carrosserie</string>
+    <string name="car_seats_count">Places</string>
+    <string name="car_doors_count">Portes</string>
+    <string name="car_engine_fuel">Carburant</string>
+    <string name="car_engine_position">Position du moteur</string>
+    <string name="car_engine_liter">Cylindrée (L)</string>
+    <string name="car_engine_displacement_cc">Cylindrée (cm³)</string>
+    <string name="car_cylinders_count">Nb cylindres</string>
+    <string name="car_engine_power_kw">Puissance (kW)</string>
+    <string name="car_engine_power_hp">Puissance (ch)</string>
+    <string name="car_engine_torque_nm">Couple (Nm)</string>
+    <string name="car_top_speed_kmh">Vitesse max</string>
+    <string name="car_zero_to_100_s">0–100 km/h</string>
+    <string name="car_wheel_drive_system">Roues motrices</string>
+    <string name="car_transmission">Boîte de vitesses</string>
+    <string name="car_weight_kg">Poids</string>
+    <string name="car_length_mm">Longueur</string>
+    <string name="car_width_mm">Largeur</string>
+    <string name="car_height_mm">Hauteur</string>
+    <string name="car_wheelbase_mm">Empattement</string>
+    <string name="car_city_fuel_l_per_100">Conso urbaine</string>
+    <string name="car_mixed_fuel_l_per_100">Conso mixte</string>
+    <string name="car_fuel_capacity_l">Réservoir</string>
+    <string name="car_co2_g_per_km">CO₂</string>
+
+    <!-- Error messages in options screen -->
     <string name="no_trim_title">Aucune version disponible</string>
     <string name="no_trim_message">Aucune version du modèle de la voiture sélectionné n\'est disponible.
         Veuillez sélectionner un autre modèle de voiture</string>
     <string name="car_already_saved_message">La version de la voiture sélectionnée est déjà enregistré.</string>
+
+    <!-- Error messages in cars list screen -->
     <string name="no_cars_title">Aucune voiture enregistré</string>
     <string name="no_cars_message">Veuillez enregistrer des véhicules</string>
+
+    <!-- Error messages in cars compare screen -->
     <string name="compare_no_possible_title">Comparaison impossible</string>
     <string name="compare_no_possible_message">Veuillez avoir au moins 2 voitures enregistrés</string>
-    <string name="select_car_message">Sélectionner une voiture</string>
-    <string name="select_left_car">Voiture A</string>
-    <string name="select_right_car">Voiture B</string>
 </resources>

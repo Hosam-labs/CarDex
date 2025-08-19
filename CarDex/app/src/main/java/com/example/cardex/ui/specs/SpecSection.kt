@@ -11,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.cardex.ui.specs.SpecCategory
@@ -29,7 +30,10 @@ fun SpecSectionCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Column(Modifier.padding(16.dp)) {
-            Text(category.title, style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(id = category.titleRes),
+                style = MaterialTheme.typography.titleMedium
+            )
             category.items.forEachIndexed { index, item ->
                 if (index > 0) Divider(Modifier.padding(top = 8.dp, bottom = 8.dp))
                 SpecRow(item)
@@ -45,7 +49,7 @@ fun SpecRow(
 ) {
     Row(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = item.label,
+            text = stringResource(id = item.labelRes),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f)
         )

@@ -38,7 +38,7 @@ fun CarDetailScreen(
         }
         items(
             items = categories,
-            key = { it.title }
+            key = { it.titleRes }
         ) { cat ->
             SpecSectionCard(category = cat)
         }

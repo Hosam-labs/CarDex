@@ -145,7 +145,7 @@ private fun ComparePane(
                 }
                 items(
                     items = categories,
-                    key = { it.title }
+                    key = { it.titleRes }
                 ) { cat ->
                     SpecSectionCard(category = cat)
                     Spacer(Modifier.height(8.dp))
