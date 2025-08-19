@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -29,7 +30,7 @@ fun SelectCarScreen(
     val isModelAndMakeExist = selectViewModel.isModelAndMakeExist
 
     Column(
-        Modifier
+        modifier
             .fillMaxWidth()
             .padding(16.dp)
     ) {
@@ -50,7 +51,9 @@ fun SelectCarScreen(
             optionLabel = { it.model },
             enabled = isMakeExist
         )
+
         Spacer(Modifier.weight(1f, fill = true))
+
         val onValidate: () -> Unit = {
             selectViewModel.updateModelTrims()
             onValidateButtonClicked()
@@ -58,7 +61,8 @@ fun SelectCarScreen(
         ValidateButton(
             text = stringResource(id = R.string.validate_car),
             onClick = onValidate,
-            enabled = isModelAndMakeExist
+            enabled = isModelAndMakeExist,
+            modifier = Modifier.align(Alignment.CenterHorizontally)
         )
     }
 }

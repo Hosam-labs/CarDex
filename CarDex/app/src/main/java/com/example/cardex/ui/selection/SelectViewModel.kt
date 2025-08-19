@@ -1,6 +1,8 @@
 package com.example.cardex.ui.selection
 
 import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
@@ -24,21 +26,13 @@ class SelectViewModel : ViewModel() {
     private val _selectedModel = mutableStateOf("")
     val selectedModel: State<String> = _selectedModel
 
-    val makeSuggestions: List<MakeResponse>
-        get() = if (_selectedMake.value.isBlank()) {
-            allMakes.value
-        } else {
-            allMakes.value
-                .filter{ it.make.startsWith(_selectedMake.value,true) }
-        }
+    val makeSuggestions: List<MakeResponse> by derivedStateOf {
+        allMakes.value.filter { it.make.startsWith(_selectedMake.value, ignoreCase = true) }
+    }
 
-    val modelSuggestions: List<ModelResponse>
-        get () = if (allModels.value.isNotEmpty()) {
-            allModels.value
-                .filter { it.model.startsWith(_selectedModel.value, ignoreCase = true) }
-        } else {
-            emptyList()
-        }
+    val modelSuggestions: List<ModelResponse> by derivedStateOf {
+        allModels.value.filter { it.model.startsWith(_selectedModel.value, ignoreCase = true) }
+    }
 
     private var modelTrims: List<ModelResponse> = emptyList()
 

@@ -33,10 +33,6 @@ class CarsCompareViewModel : ViewModel() {
         }
     }
 
-    fun carOptionLabel(car: Car) : String {
-        return "${car.make} ${car.model} - ${car.year} • ${car.trim}"
-    }
-
     fun onLeftSelectedCarChange(selectedCar: Car) {
         _leftSelectedCar.value = selectedCar
     }

@@ -68,15 +68,15 @@
 
     <!-- Error messages in options screen -->
     <string name="no_trim_title">Aucune version disponible</string>
-    <string name="no_trim_message">Aucune version du modèle de la voiture sélectionné n\'est disponible.
+    <string name="no_trim_message">Aucune version du modèle de la voiture sélectionnée n\'est disponible.
         Veuillez sélectionner un autre modèle de voiture</string>
-    <string name="car_already_saved_message">La version de la voiture sélectionnée est déjà enregistré.</string>
+    <string name="car_already_saved_message">La version de la voiture sélectionnée est déjà enregistrée</string>
 
     <!-- Error messages in cars list screen -->
-    <string name="no_cars_title">Aucune voiture enregistré</string>
+    <string name="no_cars_title">Aucune voiture enregistrée</string>
     <string name="no_cars_message">Veuillez enregistrer des véhicules</string>
 
     <!-- Error messages in cars compare screen -->
     <string name="compare_no_possible_title">Comparaison impossible</string>
-    <string name="compare_no_possible_message">Veuillez avoir au moins 2 voitures enregistrés</string>
+    <string name="compare_no_possible_message">Veuillez avoir au moins 2 voitures enregistrées</string>
 </resources>

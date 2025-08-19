@@ -1,13 +1,19 @@
 package com.example.cardex.ui.cars
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -26,19 +32,32 @@ fun CarsListScreen(
     val hasNoCars = carsViewModel.hasNoCars
 
     Column(
-        Modifier
+        modifier
             .padding(16.dp)
             .fillMaxWidth()
     ) {
-        Text(text = stringResource(id = R.string.cars_list_screen))
+        Text(
+            text = stringResource(id = R.string.cars_list_screen),
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+        )
+
+        Spacer(Modifier.height(12.dp))
 
         if (hasNoCars) {
             EmptyStateCard(
                 title = stringResource(R.string.no_cars_title),
-                message = stringResource(R.string.no_cars_message)
+                message = stringResource(R.string.no_cars_message),
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .fillMaxWidth(0.9f)
             )
         } else {
-            LazyColumn {
+            LazyColumn(
+                contentPadding = PaddingValues(vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 items(
                     items = cars,
                     key = { it.modelId }
@@ -55,7 +74,6 @@ fun CarsListScreen(
                     )
                 }
             }
-
         }
     }
 }

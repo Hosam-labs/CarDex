@@ -14,8 +14,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -48,6 +46,7 @@ fun <T> SearchCarDropdown(
                 Icon(
                     imageVector = Icons.Filled.ArrowDropDown,
                     contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.clickable(enabled) { expanded = !expanded }
                 )
             },
@@ -62,15 +61,17 @@ fun <T> SearchCarDropdown(
         )
         if (expanded && enabled) {
             Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 200.dp)
-                    .border(1.dp, Color.Gray, RoundedCornerShape(4.dp)),
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(8.dp)),
             ) {
                 LazyColumn {
                     items(suggestions) { item ->
                         Text(
                             text = optionLabel(item),
+                            color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable {
@@ -120,11 +121,16 @@ fun <T> SelectOptionDropdown(
             onDismissRequest = { expanded = false },
             modifier = Modifier
                 .heightIn(max = 150.dp)
-                .border(1.dp, Color.Gray, RoundedCornerShape(4.dp)),
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(8.dp)),
         ) {
             options.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(optionLabel(option)) },
+                    text = {
+                        Text(
+                            optionLabel(option),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    },
                     onClick = {
                         onOptionChange(option)
                         expanded = false

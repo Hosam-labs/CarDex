@@ -23,11 +23,11 @@ import com.example.cardex.R
 import com.example.cardex.database.Car
 import com.example.cardex.ui.components.EmptyStateCard
 import com.example.cardex.ui.components.SelectOptionDropdown
-import com.example.cardex.ui.components.SpecSectionCard
+import com.example.cardex.ui.specs.SpecSectionCard
 import com.example.cardex.ui.specs.SpecCategory
 import com.example.cardex.ui.specs.buildSpecCategories
 import androidx.compose.foundation.lazy.items
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.Alignment
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
@@ -47,20 +47,28 @@ fun CarsCompareScreen(
         "${car.make} ${car.model} - ${car.year} • ${car.trim}"
     }
 
-    val leftCarsOptions: List<Car> = rememberSaveable(cars, rightSelectedCar) {
+    val leftCarsOptions: List<Car> = remember(cars, rightSelectedCar) {
         cars.filterNot { it.modelId == rightSelectedCar?.modelId }
     }
-    val rightCarsOptions: List<Car> = rememberSaveable(cars, leftSelectedCar) {
+    val rightCarsOptions: List<Car> = remember(cars, leftSelectedCar) {
         cars.filterNot { it.modelId == leftSelectedCar?.modelId }
     }
 
-
     if (!canCompare) {
-        EmptyStateCard(
-            title = stringResource(R.string.compare_no_possible_title),
-            message = stringResource(R.string.compare_no_possible_message),
-            modifier = modifier.padding(16.dp)
-        )
+        Box(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(16.dp)
+        ) {
+            EmptyStateCard(
+                title = stringResource(R.string.compare_no_possible_title),
+                message = stringResource(R.string.compare_no_possible_message),
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 40.dp)
+                    .fillMaxWidth(0.9f)
+            )
+        }
     } else {
         Row(
             modifier = modifier
@@ -76,6 +84,7 @@ fun CarsCompareScreen(
                 onSelect = carsCompareViewModel::onLeftSelectedCarChange,
                 modifier = Modifier.weight(1f)
             )
+
             ComparePane(
                 title = stringResource(id = R.string.select_right_car),
                 selected = rightSelectedCar,
@@ -85,7 +94,6 @@ fun CarsCompareScreen(
                 modifier = Modifier.weight(1f)
             )
         }
-
     }
 }
 
@@ -102,7 +110,10 @@ private fun ComparePane(
         Text(
             text = title,
             style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(top = 4.dp, bottom = 8.dp)
         )
 
         SelectOptionDropdown(
@@ -126,29 +137,40 @@ private fun ComparePane(
             ) {
                 Text(
                     text = stringResource(id = R.string.select_car_message),
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         } else {
+            Text(
+                text = "${selected.make} • ${selected.model}",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(top = 8.dp, bottom = 8.dp)
+            )
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
             val categories: List<SpecCategory> = remember(selected) {
                 buildSpecCategories(selected)
             }
+
             LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(8.dp)
+                modifier = Modifier
+                    .fillMaxSize(),
+                contentPadding = PaddingValues(vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                item(key = "title_${selected.modelId}") {
-                    Text(
-                        text = "${selected.make} ${selected.model}",
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                }
                 items(
                     items = categories,
                     key = { it.titleRes }
                 ) { cat ->
-                    SpecSectionCard(category = cat)
-                    Spacer(Modifier.height(8.dp))
+                    SpecSectionCard(
+                        category = cat,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
             }
         }
