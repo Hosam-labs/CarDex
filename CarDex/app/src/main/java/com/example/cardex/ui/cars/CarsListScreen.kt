@@ -7,11 +7,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.cardex.R
 import com.example.cardex.ui.components.CarListItem
 import com.example.cardex.ui.components.EmptyStateCard
@@ -22,12 +22,8 @@ fun CarsListScreen(
     onCarClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val cars by carsViewModel.cars
-    val isCarSaved = carsViewModel.isCarSaved
-    
-    LaunchedEffect(Unit) {
-        carsViewModel.refresh()
-    }
+    val cars by carsViewModel.cars.collectAsStateWithLifecycle()
+    val hasNoCars = carsViewModel.hasNoCars
 
     Column(
         Modifier
@@ -36,7 +32,7 @@ fun CarsListScreen(
     ) {
         Text(text = stringResource(id = R.string.cars_list_screen))
 
-        if (isCarSaved) {
+        if (hasNoCars) {
             EmptyStateCard(
                 title = stringResource(R.string.no_cars_title),
                 message = stringResource(R.string.no_cars_message)

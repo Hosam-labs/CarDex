@@ -9,6 +9,8 @@ import com.example.cardex.network.MakesResponse
 import com.example.cardex.network.ModelResponse
 import com.example.cardex.network.ModelsResponse
 import com.example.cardex.network.TrimsResponse
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
 object CarRepository {
 
@@ -38,15 +40,11 @@ object CarRepository {
         return modelList.first()
     }
 
-    suspend fun getTrimsByYear(make: String, model: String, year: String) : TrimsResponse {
-        return  carClient.getTrimsByYear(make, model, year)
-    }
-
-    suspend fun getCars() : List<Car> {
+    fun getCars() : Flow<List<Car>> {
         carDatabase?.let { theDatabase ->
             return theDatabase.carDAO().getAllCars()
         }
-        return listOf()
+        return flowOf(emptyList())
     }
 
     suspend fun getCarByModelId(modelId: Int) : Car? {

@@ -28,6 +28,7 @@ import com.example.cardex.ui.specs.SpecCategory
 import com.example.cardex.ui.specs.buildSpecCategories
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.Alignment
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun CarsCompareScreen(
@@ -35,7 +36,7 @@ fun CarsCompareScreen(
     modifier: Modifier = Modifier
 ) {
 
-    val cars by carsCompareViewModel.cars
+    val cars by carsCompareViewModel.cars.collectAsStateWithLifecycle()
     val canCompare = carsCompareViewModel.canCompare
 
     val leftSelectedCar by carsCompareViewModel.leftSelectedCar
